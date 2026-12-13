@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "475818993641",
+    "project_id": "fir-connect-ff522",
+    "storage_bucket": "fir-connect-ff522.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:475818993641:android:f3100b264867e4a6810d78",
+        "android_client_info": {
+          "package_name": "com.example.firebase_connect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtrBQUWvLrN3yrwdAGLMiBFwaVH2tut-U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
