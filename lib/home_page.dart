@@ -68,10 +68,17 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Notes')),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => openNoteBox(),
-        child: const Icon(Icons.add),
+      appBar: AppBar(
+        title: const Text('Rachel Notes', style: TextStyle(fontWeight: .bold)),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12.0),
+            child: ElevatedButton(
+              onPressed: () => openNoteBox(),
+              child: const Text('Add Notes'),
+            ),
+          ),
+        ],
       ),
       body: StreamBuilder<QuerySnapshot>(
         stream: firestoreService.getNotesStream(),
@@ -86,35 +93,35 @@ class _HomePageState extends State<HomePage> {
           final notesList = snapshot.data!.docs;
 
           if (notesList.isEmpty) {
-            return const Center(child: Text('No notes yet. Tap + to add one!'));
+            return const Center(
+              child: Text('No notes yet. Click "Add Notes" above!'),
+            );
           }
 
           return ListView.builder(
             itemCount: notesList.length,
             itemBuilder: (context, index) {
-              // Get individual document and its ID
               DocumentSnapshot document = notesList[index];
               String docID = document.id;
-
-              // Extract note data
               Map<String, dynamic> data =
                   document.data() as Map<String, dynamic>;
               String noteText = data['note'] ?? '';
 
               return ListTile(
-                title: Text(noteText),
+                title: Text(
+                  noteText,
+                  style: const TextStyle(fontWeight: .w600),
+                ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Edit button
                     IconButton(
-                      icon: const Icon(Icons.edit),
+                      icon: const Icon(Icons.edit, color: Colors.blue),
                       onPressed: () =>
                           openNoteBox(docID: docID, existingText: noteText),
                     ),
-                    // Delete button
                     IconButton(
-                      icon: const Icon(Icons.delete),
+                      icon: const Icon(Icons.delete, color: Colors.red),
                       onPressed: () => firestoreService.deleteNote(docID),
                     ),
                   ],
